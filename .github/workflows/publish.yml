@@ -19,4 +19,14 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm test
-      - run: npm publish --access public
+      - name: Check whether this version is already published
+        id: published
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if npm view "dsh-agent-intercom@$version" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.published.outputs.exists == 'false'
+        run: npm publish --access public
