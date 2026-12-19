@@ -1,0 +1,11 @@
+# DSH Agent Intercom bundle patch. Подключение к локальному брокеру Agent Intercom v4.
+# Параметры можно задать в cordis.patch.yml профиля по id `dsh-agent-intercom`:
+#   allowedPeers: [точные Session ID доверенных сессий]
+#   name: local-ai-dsh-intercom
+#   scopeId: local-ai-intercom
+#   socket: /абсолютный/путь/к/broker.sock
+# Без config.allowedPeers используются переменные окружения DSH_INTERCOM_*.
+- insert:
+    - id: dsh-agent-intercom
+      name: dsh-agent-intercom
+      inject: [agents, tools, tuiToast]

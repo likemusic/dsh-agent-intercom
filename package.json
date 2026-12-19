@@ -1,0 +1,54 @@
+{
+  "name": "dsh-agent-intercom",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin connecting to a local Agent Intercom v4 broker",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/likemusic/dsh-agent-intercom.git"
+  },
+  "homepage": "https://github.com/likemusic/dsh-agent-intercom#readme",
+  "bugs": {
+    "url": "https://github.com/likemusic/dsh-agent-intercom/issues"
+  },
+  "author": "Valerij Ivashchenko",
+  "type": "module",
+  "exports": {
+    ".": "./overlay.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "overlay.mjs",
+    "transport.mjs",
+    "inbox.mjs",
+    "turns.mjs",
+    "ask.mjs",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=24.22.2",
+    "dsh": "0.2.2-rc.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  }
+}
